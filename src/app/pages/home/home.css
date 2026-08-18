@@ -94,25 +94,30 @@
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    padding: 16px 28px;
-    background: rgba(255, 255, 255, 0.05);
+    padding: 15px 32px;
+    background: linear-gradient(135deg, rgba(242, 188, 96, 0.22), rgba(212, 152, 53, 0.12));
     backdrop-filter: blur(12px) saturate(1.2);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(242, 188, 96, 0.25);
+    border: 1.5px solid rgba(242, 188, 96, 0.65);
     border-radius: var(--radius-full);
+    box-shadow: 0 8px 32px rgba(242, 188, 96, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     font-family: var(--font-heading);
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: var(--white);
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--gold-light);
     margin-bottom: 28px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     animation: fadeInUp 0.8s ease both;
 }
 
+.hero-badge-premium .badge-free {
+    color: var(--gold);
+}
+
 .badge-dot-gold {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: var(--gold);
     box-shadow: 0 0 12px var(--gold);
@@ -1319,7 +1324,7 @@
     align-items: center;
     gap: 8px;
     font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1341,23 +1346,26 @@
 }
 
 .areas-list li {
-    padding: 7px 16px;
-    background: rgba(255, 255, 255, 0.06);
+    padding: 8px 18px;
+    background: rgba(8, 36, 61, 0.62);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(242, 188, 96, 0.35);
     border-radius: var(--radius-full);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: rgba(255, 255, 255, 0.88);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
     white-space: nowrap;
     transition: all var(--transition-normal);
 }
 
 .areas-list li:hover {
-    background: rgba(242, 188, 96, 0.14);
-    border-color: rgba(242, 188, 96, 0.45);
-    color: var(--white);
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(242, 188, 96, 0.3);
 }
 
 @media (max-width: 768px) {
