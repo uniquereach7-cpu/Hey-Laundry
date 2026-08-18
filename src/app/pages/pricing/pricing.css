@@ -747,3 +747,36 @@
         /* Allows scrolling but keeps data readable */
     }
 }
+.price-prefix {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--warm-500);
+    margin-bottom: 6px;
+}
+
+.premium-card .price-prefix {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.table-header-row .from-label {
+    display: block;
+    margin-top: 4px;
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.pricing-table-note {
+    max-width: 1300px;
+    margin: 16px auto 0;
+    font-size: 0.9rem;
+    color: var(--warm-500);
+    text-align: center;
+}
