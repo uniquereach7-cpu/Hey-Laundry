@@ -3,12 +3,13 @@ import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { RouterOutlet, Router, NavigationEnd } from '@angular/router';
 import { HeaderComponent } from './components/header/header';
 import { FooterComponent } from './components/footer/footer';
+import { ServiceAreasModalComponent } from './components/service-areas-modal/service-areas-modal';
 import { filter } from 'rxjs/operators';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent, CommonModule],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, CommonModule, ServiceAreasModalComponent],
   template: `
     @if (isLoading) {
       <div class="luxury-preloader">
@@ -29,6 +30,9 @@ import { filter } from 'rxjs/operators';
     </a>
 
     <app-footer></app-footer>
+
+    <!-- One-time serviceable-areas popup -->
+    <app-service-areas-modal></app-service-areas-modal>
   `,
   styleUrl: './app.css'
 })

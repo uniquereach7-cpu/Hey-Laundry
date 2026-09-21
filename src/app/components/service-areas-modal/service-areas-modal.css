@@ -1,0 +1,269 @@
+/* ===== SERVICEABLE AREAS MODAL ===== */
+.areas-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(4, 18, 32, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: areasFade 0.35s ease both;
+}
+
+.areas-modal {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    padding: 48px 44px 40px;
+    text-align: center;
+    overflow: hidden;
+    border-radius: 28px;
+    border: 1px solid rgba(242, 188, 96, 0.35);
+    background: linear-gradient(160deg, #0F2C47 0%, #08243D 55%, #061B2E 100%);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    animation: areasPop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Soft gold light bleeding in from the top of the card */
+.areas-modal-glow {
+    position: absolute;
+    top: -140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 420px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(242, 188, 96, 0.28), transparent 70%);
+    pointer-events: none;
+}
+
+.areas-modal>*:not(.areas-modal-glow) {
+    position: relative;
+    z-index: 1;
+}
+
+/* The close button stays pinned to the corner despite the rule above */
+.areas-modal .areas-modal-close {
+    position: absolute;
+}
+
+.areas-modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: rgba(255, 255, 255, 0.7);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.areas-modal-close:hover {
+    background: rgba(242, 188, 96, 0.18);
+    border-color: rgba(242, 188, 96, 0.5);
+    color: var(--gold);
+}
+
+.areas-modal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 20px;
+    margin-bottom: 20px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(242, 188, 96, 0.5);
+    background: rgba(242, 188, 96, 0.14);
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.areas-modal-title {
+    font-family: var(--font-heading);
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 0 0 12px;
+}
+
+.areas-modal-title .text-gold-gradient {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.areas-modal-text {
+    max-width: 420px;
+    margin: 0 auto 28px;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.72);
+    text-wrap: balance;
+}
+
+.areas-modal-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+}
+
+.areas-modal-list li {
+    padding: 9px 18px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(242, 188, 96, 0.32);
+    background: rgba(255, 255, 255, 0.05);
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--white);
+    white-space: nowrap;
+    animation: areasChip 0.4s ease both;
+}
+
+.areas-modal-list li:nth-child(1) { animation-delay: 0.10s; }
+.areas-modal-list li:nth-child(2) { animation-delay: 0.15s; }
+.areas-modal-list li:nth-child(3) { animation-delay: 0.20s; }
+.areas-modal-list li:nth-child(4) { animation-delay: 0.25s; }
+.areas-modal-list li:nth-child(5) { animation-delay: 0.30s; }
+.areas-modal-list li:nth-child(6) { animation-delay: 0.35s; }
+.areas-modal-list li:nth-child(7) { animation-delay: 0.40s; }
+.areas-modal-list li:nth-child(8) { animation-delay: 0.45s; }
+.areas-modal-list li:nth-child(9) { animation-delay: 0.50s; }
+.areas-modal-list li:nth-child(10) { animation-delay: 0.55s; }
+
+.areas-modal-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.areas-modal-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px 36px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    box-shadow: 0 12px 30px rgba(242, 188, 96, 0.28);
+    transition: all 0.3s ease;
+}
+
+.areas-modal-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 38px rgba(242, 188, 96, 0.4);
+}
+
+.areas-modal-dismiss {
+    padding: 15px 28px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.75);
+    font-family: var(--font-heading);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.areas-modal-dismiss:hover {
+    border-color: rgba(255, 255, 255, 0.45);
+    color: var(--white);
+}
+
+@keyframes areasFade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes areasPop {
+    from { opacity: 0; transform: translateY(24px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes areasChip {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .areas-modal-backdrop {
+        padding: 16px;
+        align-items: flex-end;
+    }
+
+    .areas-modal {
+        padding: 40px 22px 28px;
+        border-radius: 24px;
+        max-height: 88vh;
+        overflow-y: auto;
+    }
+
+    .areas-modal-title {
+        font-size: 1.6rem;
+    }
+
+    .areas-modal-text {
+        font-size: 0.92rem;
+        margin-bottom: 22px;
+    }
+
+    .areas-modal-list {
+        gap: 8px;
+        margin-bottom: 26px;
+    }
+
+    .areas-modal-list li {
+        padding: 7px 14px;
+        font-size: 0.76rem;
+    }
+
+    .areas-modal-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .areas-modal-cta,
+    .areas-modal-dismiss {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .areas-modal,
+    .areas-modal-backdrop,
+    .areas-modal-list li {
+        animation: none;
+    }
+}
