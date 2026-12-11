@@ -23,6 +23,7 @@
 
                 <a routerLink="/categories" routerLinkActive="active" id="nav-categories">Categories</a>
                 <a routerLink="/pricing" routerLinkActive="active" id="nav-pricing">Pricing</a>
+                <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" id="nav-gallery">Gallery</a>
                 <a routerLink="/contact" routerLinkActive="active" id="nav-contact">Contact</a>
             </nav>
 
@@ -60,6 +61,8 @@
                 id="mobile-nav-categories">Categories</a>
             <a routerLink="/pricing" routerLinkActive="active" (click)="closeMobileMenu()"
                 id="mobile-nav-pricing">Pricing</a>
+            <a routerLink="/gallery" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="closeMobileMenu()"
+                id="mobile-nav-gallery">Gallery</a>
             <a routerLink="/contact" routerLinkActive="active" (click)="closeMobileMenu()"
                 id="mobile-nav-contact">Contact</a>
             <div class="mobile-bottom">

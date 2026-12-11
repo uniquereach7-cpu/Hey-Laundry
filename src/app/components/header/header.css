@@ -71,7 +71,7 @@ header.scrolled {
 .desktop-nav {
     display: flex;
     align-items: center;
-    gap: 50px;
+    gap: clamp(4px, 2.4vw, 32px);
 }
 
 .desktop-nav a {
@@ -193,7 +193,8 @@ header.scrolled {
 }
 
 .mobile-nav.open {
-    max-height: 500px;
+    max-height: min(540px, calc(100dvh - 96px));
+    overflow-y: auto;
     padding: 16px 24px 24px;
 }
 
@@ -253,14 +254,33 @@ header.scrolled {
 }
 
 /* Responsive */
-@media (max-width: 992px) {
+@media (min-width: 861px) and (max-width: 1280px) {
+    :host {
+        padding-inline: 24px;
+    }
+
+    .logo-img {
+        height: 110px;
+    }
+
+    .desktop-nav,
+    .header-container,
+    .header-right {
+        gap: 8px;
+    }
+
     .desktop-nav a {
-        padding: 8px 14px;
+        padding: 8px 10px;
         font-size: 0.85rem;
+    }
+
+    .header-cta {
+        padding-inline: 14px;
+        white-space: nowrap;
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
     :host {
         top: 12px;
         padding: 0 50px;
@@ -361,7 +381,7 @@ header.scrolled {
 }
 
 /* Responsive Fixes */
-@media (max-width: 768px) {
+@media (max-width: 860px) {
 
     /* 1. Align Logo and Header Container horizontally */
     .top-nav-row {

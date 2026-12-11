@@ -36,7 +36,6 @@
 
   <!-- High Priority Preloads for Instant Performance -->
   <link rel="preload" href="assets/images/loogoo.png" as="image">
-  <link rel="preload" href="assets/images/video.mp4" as="video">
 
   <!-- Resource Pre-fetching -->
   <link rel="dns-prefetch" href="https://fonts.googleapis.com">
@@ -66,6 +65,8 @@
 
       // Pre-fetch assets after initial load to not block DOM parsing
       window.addEventListener('load', () => {
+        if (/^\/gallery\/?$/.test(window.location.pathname)) return;
+
         // Higher priority context for certain images
         criticalAssets.forEach(url => {
           const link = document.createElement('link');

@@ -22,6 +22,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/pricing/pricing').then(m => m.PricingComponent)
   },
   {
+    path: 'gallery',
+    title: 'Photos & Videos | Hey Laundry Hyderabad',
+    loadComponent: () => import('./pages/gallery/gallery').then(m => m.GalleryComponent)
+  },
+  {
     path: 'contact',
     title: 'Contact Our Concierge | Hey Laundry Hyderabad',
     loadComponent: () => import('./pages/contact/contact').then(m => m.ContactComponent)

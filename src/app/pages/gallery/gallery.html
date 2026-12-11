@@ -1,0 +1,81 @@
+<main class="page-gallery" aria-labelledby="gallery-title">
+  <header class="gallery-hero">
+    <div class="container">
+      <h1 id="gallery-title">The Hey Laundry <span class="gradient-text-gold">Gallery</span></h1>
+      <p>A closer look at our garment and shoe care, in photos and short films.</p>
+      <nav class="gallery-jump" aria-label="Gallery sections">
+        <button type="button" (click)="jumpTo(photosSection)">Browse photos</button>
+        <button type="button" (click)="jumpTo(videosSection)">Watch videos</button>
+      </nav>
+    </div>
+  </header>
+
+  <section #photosSection class="gallery-section gallery-photos" aria-labelledby="photos-title" tabindex="-1">
+    <div class="container">
+      <h2 class="section-title" id="photos-title">Photos</h2>
+      <div class="photo-grid">
+        @for (photo of photos; track photo.file; let first = $first) {
+          <button type="button" class="media-card photo-card" [attr.aria-label]="'View photo: ' + photo.title"
+            aria-haspopup="dialog" (click)="openViewer(viewer, photo)">
+            <span class="photo-frame">
+              <img [src]="mediaPath + photo.file" [alt]="photo.alt" [width]="photo.width" height="640"
+                [loading]="first ? 'eager' : 'lazy'" decoding="async">
+            </span>
+            <span class="card-title">
+              {{ photo.title }}
+              <svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 5h5v5M10 19H5v-5M19 5l-6 6m-2 2-6 6" />
+              </svg>
+            </span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section #videosSection class="gallery-section gallery-videos" aria-labelledby="videos-title" tabindex="-1">
+    <div class="container">
+      <h2 class="section-title" id="videos-title">Videos</h2>
+      <div class="video-grid">
+        @for (video of videos; track video.file) {
+          <button type="button" class="media-card video-card" [attr.aria-label]="'Play video: ' + video.title"
+            aria-haspopup="dialog" (click)="openViewer(viewer, video)">
+            <span class="video-frame">
+              <img [src]="mediaPath + video.cover" alt="" width="360" height="640" loading="lazy" decoding="async">
+              <span class="play-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </span>
+              <span class="video-duration" aria-hidden="true">{{ video.duration }}</span>
+            </span>
+            <span class="card-title">{{ video.title }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog #viewer class="gallery-viewer" aria-labelledby="viewer-title" (close)="selected.set(null)">
+  <div class="viewer-header">
+    <h2 id="viewer-title">{{ selected()?.title }}</h2>
+    <button type="button" class="viewer-close" aria-label="Close viewer" autofocus (click)="viewer.close()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18" />
+      </svg>
+    </button>
+  </div>
+  @if (selected(); as item) {
+    <div class="viewer-media">
+      @if (item.kind === 'video') {
+        <video [src]="mediaPath + item.file" [poster]="mediaPath + item.cover" [attr.aria-label]="item.title"
+          width="720" height="1280" controls autoplay playsinline (error)="videoFailed.set(true)"></video>
+        @if (videoFailed()) {
+          <p class="video-error" role="status">This video couldn’t play here. <a [href]="mediaPath + item.file" target="_blank" rel="noopener">Open the video</a></p>
+        }
+      } @else {
+        <img [src]="mediaPath + item.file" [alt]="item.alt" [width]="item.width" height="640">
+      }
+    </div>
+  }
+</dialog>

@@ -1,0 +1,6 @@
+# Send Angular routes such as /gallery to the app while serving static files directly.
+RewriteEngine On
+RewriteRule ^assets(?:/|$) - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^[^.]+$ /index.html [L]
